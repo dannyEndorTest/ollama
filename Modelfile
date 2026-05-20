@@ -1,2 +1,11 @@
-FROM https://registry.example.net/community/llama3:8b
+# CVE-2024-12886: ollama server reads upstream model responses with an unbounded
+# gzip decoder. A malicious upstream that returns a small gzip stream which
+# decompresses to many GB will OOM the server. No upstream fix; the fix is to
+# constrain which upstreams ollama can reach.
+#
+# This Modelfile pins to an operator-controlled registry. Pair with a k8s
+# NetworkPolicy / service mesh egress allowlist so even an in-tree change to
+# the model path can't reach an attacker-controlled host.
+
+FROM operator-trusted-registry.internal/llama3:8b
 PARAMETER temperature 0.7
