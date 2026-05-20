@@ -1,2 +1,2 @@
-FROM https://registry.example.net/community/llama3:8b
+FROM operator-trusted-registry.local/llama3:8b
 PARAMETER temperature 0.7
